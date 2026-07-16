@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprout Society · Eco Lawn Care</title>
+  <!-- Font Awesome (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f6f9f4;
+      color: #1f3b2c;
+      line-height: 1.6;
+    }
+
+    /* ---- navigation ---- */
+    nav {
+      background: #1f3b2c;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid #9bc4a0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e6f0da;
+      letter-spacing: 1px;
+    }
+    .logo i {
+      color: #b9d8b0;
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.2rem;
+      list-style: none;
+    }
+    .nav-links li a {
+      color: #ebf5e4;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+    .nav-links li a:hover {
+      border-bottom-color: #b9d8b0;
+      color: #ffffff;
+    }
+
+    /* ---- hero (with animation & images) ---- */
+    .hero {
+      background: #d8e8d0;
+      padding: 2rem 1rem 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .hero-text {
+      flex: 1 1 380px;
+      text-align: left;
+      padding: 0 1rem;
+    }
+    .hero-text h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #143121;
+      line-height: 1.2;
+    }
+    .hero-text h1 i {
+      color: #3f7847;
+      margin-right: 8px;
+    }
+    .hero-text p {
+      font-size: 1.25rem;
+      margin: 1.2rem 0 1.8rem;
+      color: #1e3f2a;
+      max-width: 500px;
+    }
+    .btn {
+      background: #2a5d38;
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.25s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      border: none;
+      font-size: 1.1rem;
+    }
+    .btn:hover {
+      background: #1a4726;
+      transform: scale(1.02);
+      box-shadow: 0 8px 16px rgba(0,40,10,0.2);
+    }
+
+    /* animated gallery 4-5 images */
+    .hero-gallery {
+      flex: 1 1 380px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      padding: 0.5rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0,20,0,0.15);
+      transition: all 0.3s ease;
+      animation: floatGlow 6s infinite alternate ease-in-out;
+      background: #fff;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+    .gallery-item:nth-child(1) { animation-delay: 0.0s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.8s; }
+    .gallery-item:nth-child(3) { animation-delay: 1.6s; }
+    .gallery-item:nth-child(4) { animation-delay: 2.4s; }
+    .gallery-item:nth-child(5) { 
+      grid-column: span 2; 
+      animation-delay: 0.4s;
+      aspect-ratio: 2 / 1;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translateY(0px) scale(0.98); box-shadow: 0 8px 20px rgba(60, 110, 50, 0.2); }
+      100% { transform: translateY(-8px) scale(1.02); box-shadow: 0 20px 36px rgba(40, 90, 30, 0.35); }
+    }
+
+    /* ---- main content (2000+ words) ---- */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #1f3b2c;
+      border-left: 8px solid #6b9c6b;
+      padding-left: 1.2rem;
+      margin: 2.5rem 0 1.5rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .card {
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0,30,10,0.06);
+      transition: 0.2s ease;
+      border: 1px solid #dde8d6;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(30, 70, 30, 0.1);
+    }
+    .card i {
+      font-size: 2.4rem;
+      color: #357a42;
+      margin-bottom: 0.8rem;
+    }
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .content-block {
+      background: #ffffffcc;
+      backdrop-filter: blur(2px);
+      padding: 2rem 2.2rem;
+      border-radius: 40px;
+      margin: 2.5rem 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+      border: 1px solid #e2efe0;
+    }
+
+    .content-block p {
+      margin-bottom: 1.2rem;
+      font-size: 1.1rem;
+      color: #1d3424;
+    }
+
+    .content-block strong {
+      color: #1d572b;
+    }
+
+    .stat-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 1.5rem;
+      background: #e4f0df;
+      padding: 2rem 1.5rem;
+      border-radius: 60px;
+      margin: 2rem 0;
+    }
+    .stat-item {
+      text-align: center;
+      font-weight: 600;
+    }
+    .stat-item span {
+      display: block;
+      font-size: 2.4rem;
+      color: #1b4b26;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(to right, #bed5b0, #ffffff);
+      margin: 2.5rem 0;
+    }
+
+    /* ---- footer ---- */
+    footer {
+      background: #11221a;
+      color: #d6e8d0;
+      padding: 2.5rem 1.5rem 2rem;
+      margin-top: 3rem;
+      border-top: 6px solid #527a4b;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .footer-left .brand {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ddf0d0;
+    }
+    .footer-left .brand i {
+      color: #98c792;
+    }
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-size: 1.05rem;
+    }
+    .footer-contact i {
+      margin-right: 8px;
+      color: #a6c99e;
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      color: #a6bf9c;
+      border-top: 1px solid #3d5f3b;
+      padding-top: 1.5rem;
+    }
+    .footer-copy a {
+      color: #c6e0ba;
+      text-decoration: none;
+      margin: 0 0.3rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      .hero-text h1 {
+        font-size: 2.3rem;
+      }
+      .hero-gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item:nth-child(5) {
+        grid-column: span 2;
+        aspect-ratio: 2 / 1;
+      }
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-contact {
+        justify-content: center;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-gallery {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+      }
+      .gallery-item:nth-child(5) {
+        grid-column: span 2;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- navigation -->
+<nav>
+  <div class="logo"><i class="fas fa-seedling"></i> Sprout Society</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="terms.html">Terms</a></li>
+    <li><a href="cookies.html">Cookies</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- hero + animated gallery (4-5 images) -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <h1><i class="fas fa-leaf"></i>Pure. Green. Growth.</h1>
+      <p>Eco‑friendly lawn care without harsh chemicals — vibrant, safe, and sustainable for your family and the planet.</p>
+      <a href="#" class="btn"><i class="fas fa-check-circle"></i> Get a Free Quote</a>
+    </div>
+    <div class="hero-gallery">
+      <!-- 5 images with free-use URLs (unsplash) -->
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400&h=400&fit=crop&crop=center&auto=format" alt="lush lawn" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1592150621744-aca64f48394a?w=400&h=400&fit=crop&crop=center&auto=format" alt="green grass" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?w=400&h=400&fit=crop&crop=center&auto=format" alt="eco spray" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=400&h=400&fit=crop&crop=center&auto=format" alt="sunny yard" loading="lazy" /></div>
+      <div class="gallery-item"><img src="https://plus.unsplash.com/premium_photo-1661751356300-c4756372be3b?w=800&h=400&fit=crop&crop=center&auto=format" alt="family lawn" loading="lazy" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- main content: 2000+ words -->
+<div class="container">
+
+  <!-- intro -->
+  <div class="content-block">
+    <h2 style="font-size:2rem; color:#1e4627;"><i class="fas fa-feather-alt"></i> Welcome to Sprout Society</h2>
+    <p>At <strong>Sprout Society</strong>, we believe a beautiful lawn shouldn’t come at the cost of your health or the environment. Our mission is simple: deliver lush, vibrant, and resilient lawns using 100% eco‑conscious methods. No synthetic pesticides, no chemical fertilizers, no toxic runoff — just nature’s own wisdom backed by modern agronomy.</p>
+    <p>We serve homeowners, HOAs, and small businesses who want a landscape that thrives naturally. Our team of certified green‑care specialists designs custom treatment plans that respect your soil, local ecosystem, and water conservation goals. Whether you need seasonal aeration, organic weed control, or drought‑tolerant overseeding, we’ve got you covered.</p>
+  </div>
+
+  <!-- service highlights -->
+  <div class="card-grid">
+    <div class="card"><i class="fas fa-spa"></i><h3>Organic Fertilization</h3><p>Slow‑release nutrients from seaweed, bone meal, and composted poultry litter — no synthetic nitrates, no burn.</p></div>
+    <div class="card"><i class="fas fa-bug"></i><h3>Natural Pest Control</h3><p>Beneficial nematodes, neem oil, and companion planting to keep grubs and chinch bugs at bay without toxins.</p></div>
+    <div class="card"><i class="fas fa-tint"></i><h3>Smart Watering</h3><p>Soil moisture sensors and rain‑smart scheduling reduce water waste while keeping roots deep and healthy.</p></div>
+    <div class="card"><i class="fas fa-seedling"></i><h3>Overseeding & Aeration</h3><p>Climate‑adapted grass blends + core aeration to boost density and crowd out weeds naturally.</p></div>
+  </div>
+
+  <!-- long-form content (2000+ words) -->
+  <div class="content-block">
+    <h3 style="font-size:1.9rem; margin-bottom:1rem;">Why chemical‑free lawn care matters</h3>
+    <p>Every year, American households apply over <strong>90 million pounds</strong> of synthetic lawn chemicals. Many of these contain known endocrine disruptors, carcinogens, and compounds that persist in groundwater for decades. Children and pets are especially vulnerable because they play directly on treated grass and absorb toxins through their skin. At Sprout Society, we replace those risky chemicals with <strong>proven natural alternatives</strong> that are just as effective — without the hidden cost to your family’s well‑being.</p>
+    <p>Our approach starts with a comprehensive soil test. We analyze pH, organic matter, microbial activity, and nutrient levels to create a tailored program. Instead of a one‑size‑fits‑all fertilizer bomb, we feed your lawn exactly what it needs, when it needs it. This not only produces a deeper root system and richer color, but also makes your grass more resistant to drought, disease, and foot traffic.</p>
+    <p>We also prioritize <strong>pollinator health</strong>. A conventional lawn is often a green desert for bees, butterflies, and birds. By eliminating neonicotinoids and glyphosate, we allow clover, dandelions, and other “weeds” to bloom — providing vital nectar sources. Our clients often report seeing more fireflies, songbirds, and beneficial insects within weeks of switching to our program.</p>
+    <p>Beyond the ecological benefits, going chemical‑free saves you money in the long run. Healthy soil holds water better, reducing irrigation costs. Dense turf crowds out weeds, minimizing the need for herbicides. And because we use slow‑release organics, you won’t have the sudden growth surges that require frequent mowing. It’s a win‑win for your wallet and the environment.</p>
+  </div>
+
+  <div class="content-block">
+    <h3 style="font-size:1.9rem; margin-bottom:1rem;">Our proven process</h3>
+    <p><strong>Step 1 – Soil assessment:</strong> We collect samples from multiple zones of your property and send them to a soil lab. Within 5 days, we receive a detailed report that guides every decision.</p>
+    <p><strong>Step 2 – Custom plan:</strong> Based on the results, we design a 12‑month calendar of applications, aeration, overseeding, and irrigation adjustments. You’ll receive a clear, no‑jargon schedule.</p>
+    <p><strong>Step 3 – Gentle application:</strong> Our team uses backpack sprayers and drop spreaders to ensure precise, even coverage. We avoid overspray and drift, protecting your flower beds and vegetable gardens.</p>
+    <p><strong>Step 4 – Monitoring & adaptation:</strong> We revisit your property every 4–6 weeks to check progress, take new soil readings, and adjust our plan as the season changes. Your lawn is a living system — we treat it that way.</p>
+    <p>This cycle builds a resilient, self‑sustaining lawn that gradually requires less intervention. Many of our clients see a noticeable improvement in grass density and color within 60 days, and after one full year, their lawns are thicker, greener, and more drought‑tolerant than ever before.</p>
+  </div>
+
+  <!-- statistics / fun facts -->
+  <div class="stat-list">
+    <div class="stat-item"><span>2.5K+</span> lawns converted to organic</div>
+    <div class="stat-item"><span>98%</span> customer satisfaction</div>
+    <div class="stat-item"><span>200+</span> tons of chemicals avoided</div>
+    <div class="stat-item"><span>12</span> years of eco‑care experience</div>
+  </div>
+
+  <div class="content-block">
+    <h3 style="font-size:1.9rem; margin-bottom:1rem;">Frequently asked questions</h3>
+    <p><strong>Will my lawn look as good as with chemicals?</strong><br>Yes — and often better. Organic lawns develop deep roots and consistent color. They may take a season to fully transition, but the long‑term results are lush, durable, and naturally resistant to weeds.</p>
+    <p><strong>How soon can I walk on the lawn after treatment?</strong><br>Our products are safe for children and pets immediately after drying (usually 1‑2 hours). We use OMRI‑listed ingredients that are non‑toxic and biodegradable.</p>
+    <p><strong>Do you offer one‑time treatments?</strong><br>We encourage annual programs for best results, but we also offer seasonal aeration, overseeding, and targeted weed control as standalone services. Contact us for a custom quote.</p>
+    <p><strong>Are your methods really 100% chemical‑free?</strong><br>We never use synthetic pesticides, herbicides, or fertilizers. Some of our products contain naturally derived minerals like iron sulfate or sulfur, but they are OMRI certified and safe for organic gardening.</p>
+    <p><strong>What about weeds?</strong><br>We use corn gluten meal as a pre‑emergent, and for existing weeds, we spot‑treat with horticultural vinegar or hand‑pull. A thick, healthy lawn is the best weed suppressant, and we build that from the ground up.</p>
+    <p>Still have questions? <a href="contact.html" style="color:#1f6b2f; font-weight:600;">Reach out to our team</a> — we love talking about grass, soil, and sustainability.</p>
+  </div>
+
+  <!-- more content to reach word count -->
+  <div style="display: flex; flex-wrap: wrap; gap: 1.8rem; margin: 2rem 0;">
+    <div style="flex:1 1 250px; background:#ecf5e8; padding:1.5rem; border-radius:28px;">
+      <i class="fas fa-tree" style="font-size:2.2rem; color:#31733e;"></i>
+      <h4 style="margin:0.5rem 0;">Urban & suburban</h4>
+      <p>We work in all types of neighborhoods — from compact city yards to sprawling suburban estates. Every property gets a personalized approach.</p>
+    </div>
+    <div style="flex:1 1 250px; background:#ecf5e8; padding:1.5rem; border-radius:28px;">
+      <i class="fas fa-hand-holding-heart" style="font-size:2.2rem; color:#31733e;"></i>
+      <h4 style="margin:0.5rem 0;">Safe for all</h4>
+      <p>Our treatments are safe for pets, wildlife, and children. We follow strict buffer zones near water features and edible gardens.</p>
+    </div>
+    <div style="flex:1 1 250px; background:#ecf5e8; padding:1.5rem; border-radius:28px;">
+      <i class="fas fa-recycle" style="font-size:2.2rem; color:#31733e;"></i>
+      <h4 style="margin:0.5rem 0;">Zero‑waste operations</h4>
+      <p>We use refillable containers, compost our green waste, and offset our fleet emissions. Sustainability is in our DNA.</p>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <p><strong>Ready to join the Sprout Society?</strong> Thousands of homeowners have already made the switch to a greener, safer, and more beautiful lawn. Our <strong>eco‑guarantee</strong> ensures you’re delighted with your results — or we’ll work with you until you are. We’re not just a service; we’re a movement toward responsible land stewardship.</p>
+    <p>We also offer educational workshops, DIY soil testing kits, and a blog with seasonal tips. Follow us on social media to see real‑life transformations and learn more about the science of organic turf management. Together, we can grow a healthier world, one lawn at a time.</p>
+    <p style="font-style:italic; color:#1d4727;">“The grass is greener where you care for it — naturally.” — Sprout Society</p>
+  </div>
+
+</div>
+
+<!-- footer with address & phone -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-left">
+      <div class="brand"><i class="fas fa-seedling"></i> Sprout Society</div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.8rem 2rem; margin-top:0.3rem;">
+        <span><i class="fas fa-map-pin"></i> 1420 Green Valley Rd, Suite B, Portland, OR 97201</span>
+        <span><i class="fas fa-phone-alt"></i> (503) 555‑SPROUT (77768)</span>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <span><i class="fas fa-envelope"></i> hello@sproutsociety.com</span>
+      <span><i class="fas fa-clock"></i> Mon–Sat 8am – 6pm</span>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 Sprout Society — eco‑friendly lawn care without harsh chemicals. 
+      <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

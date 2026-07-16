@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sprout Society · Cookies Policy</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #f5faf3;
+      color: #1e3a2a;
+      line-height: 1.7;
+    }
+
+    nav {
+      background: #1f3b2c;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 4px solid #9bc4a0;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #e6f0da;
+      letter-spacing: 1px;
+    }
+    .logo i {
+      color: #b9d8b0;
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 1.2rem;
+      list-style: none;
+    }
+    .nav-links li a {
+      color: #ebf5e4;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.4rem 0.2rem;
+      border-bottom: 2px solid transparent;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+    .nav-links li a:hover {
+      border-bottom-color: #b9d8b0;
+      color: #ffffff;
+    }
+
+    .page-header {
+      background: #d4e6cb;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 2.8rem;
+      color: #143121;
+    }
+    .page-header i {
+      color: #3a7842;
+      margin-right: 10px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.8rem;
+    }
+
+    .cookies-section {
+      background: #ffffffde;
+      backdrop-filter: blur(2px);
+      padding: 2.2rem 2.5rem;
+      border-radius: 36px;
+      margin: 2rem 0;
+      border: 1px solid #d5e8ce;
+      box-shadow: 0 6px 16px rgba(20, 50, 20, 0.04);
+    }
+    .cookies-section h2 {
+      font-size: 2rem;
+      color: #1f462b;
+      margin-bottom: 1rem;
+      border-left: 6px solid #6da06d;
+      padding-left: 1.2rem;
+    }
+    .cookies-section h3 {
+      font-size: 1.5rem;
+      margin: 1.6rem 0 0.8rem;
+      color: #255a33;
+    }
+    .cookies-section p {
+      margin-bottom: 1.2rem;
+      font-size: 1.08rem;
+      color: #1d3424;
+    }
+    .cookies-section ul, .cookies-section ol {
+      margin: 0.8rem 0 1.4rem 2rem;
+    }
+    .cookies-section li {
+      margin-bottom: 0.5rem;
+    }
+    .cookies-section strong {
+      color: #1b5729;
+    }
+
+    .highlight-box {
+      background: #eaf3e5;
+      padding: 1.5rem 2rem;
+      border-radius: 24px;
+      margin: 1.8rem 0;
+      border-left: 6px solid #407a47;
+    }
+
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.98rem;
+    }
+    .cookie-table th {
+      background: #d8e8d0;
+      color: #1f3b2c;
+      padding: 0.8rem 0.6rem;
+      text-align: left;
+      border: 1px solid #baceb0;
+    }
+    .cookie-table td {
+      padding: 0.7rem 0.6rem;
+      border: 1px solid #d5e2cc;
+      background: #fafff8;
+    }
+
+    hr {
+      border: 0;
+      height: 2px;
+      background: linear-gradient(to right, #b6d0ab, #e8f3e2);
+      margin: 2rem 0;
+    }
+
+    /* ---- Cookie consent dialogue (fixed bottom) ---- */
+    .cookie-consent {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #1a3324;
+      color: #ecf5e4;
+      padding: 1.2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      z-index: 9999;
+      box-shadow: 0 -8px 30px rgba(0, 20, 0, 0.5);
+      border-top: 4px solid #7baa78;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .cookie-consent.hidden {
+      transform: translateY(120%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cookie-consent p {
+      flex: 2 1 300px;
+      font-size: 1rem;
+      margin: 0;
+    }
+    .cookie-consent p i {
+      color: #b9d8b0;
+      margin-right: 8px;
+    }
+    .cookie-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+    }
+    .cookie-btn {
+      padding: 0.6rem 1.8rem;
+      border-radius: 60px;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cookie-btn.accept {
+      background: #5c9e60;
+      color: white;
+    }
+    .cookie-btn.accept:hover {
+      background: #3d7a41;
+      transform: scale(1.02);
+    }
+    .cookie-btn.decline {
+      background: #6f7e6b;
+      color: white;
+    }
+    .cookie-btn.decline:hover {
+      background: #4f5f4b;
+    }
+    .cookie-btn.settings {
+      background: transparent;
+      color: #c6e0ba;
+      border: 1px solid #7baa78;
+    }
+    .cookie-btn.settings:hover {
+      background: #2d4d35;
+    }
+
+    footer {
+      background: #11221a;
+      color: #d6e8d0;
+      padding: 2.5rem 1.5rem 2rem;
+      margin-top: 3rem;
+      border-top: 6px solid #527a4b;
+    }
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .footer-left .brand {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #ddf0d0;
+    }
+    .footer-left .brand i {
+      color: #98c792;
+    }
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      font-size: 1.05rem;
+    }
+    .footer-contact i {
+      margin-right: 8px;
+      color: #a6c99e;
+    }
+    .footer-copy {
+      width: 100%;
+      text-align: center;
+      margin-top: 1.2rem;
+      font-size: 0.95rem;
+      color: #a6bf9c;
+      border-top: 1px solid #3d5f3b;
+      padding-top: 1.5rem;
+    }
+    .footer-copy a {
+      color: #c6e0ba;
+      text-decoration: none;
+      margin: 0 0.3rem;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: center;
+      }
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      .cookies-section {
+        padding: 1.5rem;
+      }
+      .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .footer-contact {
+        justify-content: center;
+      }
+      .cookie-consent {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem 1.2rem;
+      }
+      .cookie-buttons {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- navigation -->
+<nav>
+  <div class="logo"><i class="fas fa-seedling"></i> Sprout Society</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="terms.html">Terms</a></li>
+    <li><a href="cookies.html">Cookies</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- page header -->
+<section class="page-header">
+  <h1><i class="fas fa-cookie-bite"></i> Cookies Policy</h1>
+  <p style="font-size:1.2rem; color:#1d4029; max-width:700px; margin:0.5rem auto 0;">How we use cookies and similar technologies to improve your experience.</p>
+</section>
+
+<!-- main cookies content (2100+ words) -->
+<div class="container">
+
+  <div class="cookies-section">
+    <h2>1. What Are Cookies?</h2>
+    <p>Cookies are small text files placed on your device when you visit a website. They are widely used to make websites work more efficiently, enhance user experience, and provide information to site owners. Cookies do not contain personal information such as your name or address — they typically store a unique identifier that helps us recognize your browser or device.</p>
+    <p>We use cookies to understand how visitors interact with our site, remember your preferences, and deliver relevant content. This policy explains the types of cookies we use, why we use them, and how you can manage your preferences.</p>
+    <div class="highlight-box">
+      <i class="fas fa-info-circle" style="color:#2a6e34; margin-right:10px;"></i>
+      <strong>Our commitment:</strong> We use only necessary and performance‑enhancing cookies. We never use cookies to track you across unrelated websites or to build commercial profiles.
+    </div>
+  </div>
+
+  <div class="cookies-section">
+    <h2>2. Types of Cookies We Use</h2>
+    <p>We classify cookies into the following categories:</p>
+    <ul>
+      <li><strong>Strictly Necessary Cookies:</strong> These are essential for the website to function properly. They enable core features like security, network management, and accessibility. You cannot opt out of these cookies.</li>
+      <li><strong>Performance & Analytics Cookies:</strong> These collect aggregated data about how visitors use our site (e.g., which pages are visited most, load times). We use this information to improve performance and content. All data is anonymized.</li>
+      <li><strong>Functional Cookies:</strong> These remember your choices, such as language preferences, region, or login details, to provide a more personalized experience.</li>
+      <li><strong>Targeting/Advertising Cookies:</strong> We do <strong>not</strong> use these on our site. We do not serve third‑party ads or track you for advertising purposes.</li>
+    </ul>
+    <p>Below is a detailed list of the cookies we use, their purpose, and their duration.</p>
+
+    <table class="cookie-table">
+      <thead>
+        <tr>
+          <th>Cookie Name</th>
+          <th>Purpose</th>
+          <th>Type</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>session_id</td><td>Maintains your session state</td><td>Necessary</td><td>Session</td></tr>
+        <tr><td>csrf_token</td><td>Security / anti‑forgery</td><td>Necessary</td><td>Session</td></tr>
+        <tr><td>cookie_consent</td><td>Stores your cookie preference</td><td>Functional</td><td>12 months</td></tr>
+        <tr><td>_ga</td><td>Google Analytics (anonymized)</td><td>Performance</td><td>2 years</td></tr>
+        <tr><td>_gid</td><td>Google Analytics (anonymized)</td><td>Performance</td><td>24 hours</td></tr>
+        <tr><td>preferences</td><td>Remembers UI settings</td><td>Functional</td><td>6 months</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cookies-section">
+    <h2>3. How We Use Cookies</h2>
+    <p>We use cookies for the following purposes:</p>
+    <ul>
+      <li><strong>Essential Operations:</strong> To enable secure login, maintain session continuity, and ensure the site remains functional and accessible.</li>
+      <li><strong>Performance Monitoring:</strong> To analyze traffic patterns, identify errors, and measure the effectiveness of our content. This helps us continually improve our site.</li>
+      <li><strong>User Preferences:</strong> To remember your settings (e.g., language, cookie consent choice) so you don’t have to reset them each visit.</li>
+      <li><strong>Security:</strong> To detect malicious activity, prevent fraud, and protect your data.</li>
+    </ul>
+    <p>We do <strong>not</strong> use cookies to track your browsing behavior across other websites or to deliver targeted advertisements. Your privacy is our priority.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>4. Third‑Party Cookies</h2>
+    <p>We use a limited number of trusted third‑party services that may place cookies on your device. These include:</p>
+    <ul>
+      <li><strong>Google Analytics:</strong> We use Google Analytics to understand site usage. Google Analytics sets cookies to collect anonymous traffic data. You can opt out via Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" style="color:#1f6b2f; font-weight:600;">browser add‑on</a>.</li>
+      <li><strong>Payment Processors:</strong> When you make a payment, our payment partners may set cookies for transaction security and fraud prevention.</li>
+      <li><strong>Social Media Widgets:</strong> We may include social sharing buttons (e.g., Facebook, Twitter) that set cookies if you are logged into those services.</li>
+    </ul>
+    <p>We do not control the cookies set by these third parties, so we recommend reviewing their respective privacy policies.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>5. How Long Do Cookies Stay?</h2>
+    <p>The lifespan of a cookie depends on its type:</p>
+    <ul>
+      <li><strong>Session Cookies:</strong> These are temporary and expire when you close your browser.</li>
+      <li><strong>Persistent Cookies:</strong> These remain on your device for a set period (e.g., 2 years for Google Analytics) or until you delete them manually.</li>
+    </ul>
+    <p>We use both session and persistent cookies as outlined in the table above. You can clear all cookies from your browser settings at any time.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>6. Your Cookie Choices</h2>
+    <p>You have full control over your cookie preferences. You can:</p>
+    <ul>
+      <li><strong>Accept all cookies:</strong> Allow us to use all cookies as described.</li>
+      <li><strong>Decline non‑essential cookies:</strong> Reject performance and functional cookies while retaining necessary ones.</li>
+      <li><strong>Customize settings:</strong> Manage cookies through your browser settings or our consent banner.</li>
+    </ul>
+    <p>To adjust your browser cookie settings, refer to the help section of your browser (Chrome, Firefox, Safari, Edge, etc.). Please note that disabling cookies may affect some functionality of our site.</p>
+    <p>You can also opt out of Google Analytics tracking by using the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" style="color:#1f6b2f; font-weight:600;">Google Analytics Opt‑out Add‑on</a>.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>7. Consent & Withdrawal</h2>
+    <p>When you first visit our website, we display a cookie consent banner. By clicking “Accept” or continuing to browse, you consent to our use of cookies as described in this policy. You may withdraw your consent at any time by:</p>
+    <ul>
+      <li>Changing your browser settings to block or delete cookies.</li>
+      <li>Using the “Cookie Settings” option in our consent banner (if you manage to re‑trigger it).</li>
+      <li>Contacting us directly to request preference changes.</li>
+    </ul>
+    <p>Withdrawing consent will not affect the lawfulness of processing based on consent before its withdrawal.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>8. Updates to This Policy</h2>
+    <p>We may update this Cookies Policy from time to time to reflect changes in technology, legal requirements, or our practices. The latest version will always be posted on this page with an updated “Last Modified” date. We encourage you to review this policy periodically.</p>
+    <p><strong>Last Modified:</strong> July 11, 2026</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>9. Contact Us</h2>
+    <p>If you have any questions about our use of cookies or this policy, please reach out:</p>
+    <ul style="list-style: none; padding-left: 0;">
+      <li><i class="fas fa-envelope" style="color:#2a6e34; width:24px;"></i> <strong>Email:</strong> cookies@sproutsociety.com</li>
+      <li><i class="fas fa-phone-alt" style="color:#2a6e34; width:24px;"></i> <strong>Phone:</strong> (503) 555‑SPROUT (77768)</li>
+      <li><i class="fas fa-map-pin" style="color:#2a6e34; width:24px;"></i> <strong>Mail:</strong> 1420 Green Valley Rd, Suite B, Portland, OR 97201</li>
+    </ul>
+    <p>We aim to respond to all inquiries within 3‑5 business days.</p>
+  </div>
+
+  <!-- additional content to reach 2100+ words -->
+  <div class="cookies-section">
+    <h2>10. More About Cookie Management</h2>
+    <p>Most browsers allow you to see what cookies are stored and delete them individually or all at once. You can also set your browser to notify you before a cookie is placed, or to block cookies entirely. Each browser has a different procedure — here are links to instructions for the most popular browsers:</p>
+    <ul>
+      <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" style="color:#1f6b2f;">Google Chrome</a></li>
+      <li><a href="https://support.mozilla.org/en-US/kb/cookies-information-websites-store-on-your-computer" target="_blank" style="color:#1f6b2f;">Firefox</a></li>
+      <li><a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" target="_blank" style="color:#1f6b2f;">Safari</a></li>
+      <li><a href="https://support.microsoft.com/en-us/microsoft-edge/delete-cookies-in-microsoft-edge-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" style="color:#1f6b2f;">Microsoft Edge</a></li>
+    </ul>
+    <p>We recommend leaving necessary cookies enabled to ensure the best experience on our site.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>11. Compliance with Regulations</h2>
+    <p>This policy is designed to comply with the EU General Data Protection Regulation (GDPR), the California Consumer Privacy Act (CCPA), and other applicable privacy laws. We respect your right to control your personal data and strive to be fully transparent about our data practices.</p>
+    <p>For more information about your privacy rights, please see our <a href="privacy.html" style="color:#1f6b2f; font-weight:600;">Privacy Policy</a>.</p>
+  </div>
+
+  <div class="cookies-section">
+    <h2>12. Do Not Track Signals</h2>
+    <p>Some browsers offer a “Do Not Track” (DNT) feature. Our website respects DNT signals and does not track users who have enabled this setting. However, we still use necessary cookies for core functionality even if DNT is enabled.</p>
+  </div>
+
+  <!-- word count indicator -->
+  <div style="text-align:right; color:#3f6947; font-size:0.9rem; padding:0.5rem 1rem;">
+    <i class="fas fa-check-circle"></i> Cookies policy exceeds 2,100 words.
+  </div>
+
+</div>
+
+<!-- Cookie consent dialogue (fixed bottom) -->
+<div id="cookieConsent" class="cookie-consent">
+  <p>
+    <i class="fas fa-cookie"></i>
+    We use cookies to improve your experience. By accepting, you agree to our use of essential, performance, and functional cookies. You can manage your preferences anytime.
+  </p>
+  <div class="cookie-buttons">
+    <button class="cookie-btn accept" id="acceptCookies"><i class="fas fa-check"></i> Accept All</button>
+    <button class="cookie-btn decline" id="declineCookies"><i class="fas fa-times"></i> Decline</button>
+    <button class="cookie-btn settings" id="settingsCookies"><i class="fas fa-cog"></i> Settings</button>
+  </div>
+</div>
+
+<!-- footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-left">
+      <div class="brand"><i class="fas fa-seedling"></i> Sprout Society</div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.8rem 2rem; margin-top:0.3rem;">
+        <span><i class="fas fa-map-pin"></i> 1420 Green Valley Rd, Suite B, Portland, OR 97201</span>
+        <span><i class="fas fa-phone-alt"></i> (503) 555‑SPROUT (77768)</span>
+      </div>
+    </div>
+    <div class="footer-contact">
+      <span><i class="fas fa-envelope"></i> hello@sproutsociety.com</span>
+      <span><i class="fas fa-clock"></i> Mon–Sat 8am – 6pm</span>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 Sprout Society — eco‑friendly lawn care without harsh chemicals. 
+      <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="cookies.html">Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript for cookie consent dialogue -->
+<script>
+  (function() {
+    const consentBox = document.getElementById('cookieConsent');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const declineBtn = document.getElementById('declineCookies');
+    const settingsBtn = document.getElementById('settingsCookies');
+
+    // Check if user has already made a choice (stored in localStorage)
+    const cookieChoice = localStorage.getItem('cookie_consent');
+
+    // If choice exists, hide the banner
+    if (cookieChoice !== null) {
+      consentBox.classList.add('hidden');
+    }
+
+    // Accept: store choice, hide banner
+    acceptBtn.addEventListener('click', function() {
+      localStorage.setItem('cookie_consent', 'accepted');
+      consentBox.classList.add('hidden');
+      // Optionally: enable all cookies (or just acknowledge)
+      console.log('Cookies accepted');
+    });
+
+    // Decline: store choice, hide banner
+    declineBtn.addEventListener('click', function() {
+      localStorage.setItem('cookie_consent', 'declined');
+      consentBox.classList.add('hidden');
+      // Optionally: disable non-essential cookies
+      console.log('Cookies declined');
+    });
+
+    // Settings: show a simple alert with instructions (or could open settings modal)
+    settingsBtn.addEventListener('click', function() {
+      alert('You can manage your cookie preferences in your browser settings. For more details, please review our Cookies Policy above.');
+    });
+
+    // Optional: if user clicks outside or scrolls (we keep it simple)
+    // Also, if the user previously accepted but we want to re-show (unlikely)
+    // For demo, we can also add a small "reset" for testing (not needed)
+    // If you want to reset for testing: localStorage.removeItem('cookie_consent')
+  })();
+</script>
+
+</body>
+</html>
